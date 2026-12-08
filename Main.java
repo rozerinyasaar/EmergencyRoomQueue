@@ -8,6 +8,12 @@ public class Main {
     // STATUS and RAISE look them up. Patients are never removed.
     static HashTable patients = new HashTable();
 
+    // Patients who are still waiting, ordered by who is treated next.
+    static MaxHeap waiting = new MaxHeap();
+
+    // Number of successful ADMIT commands so far. DUP does not increase it.
+    static int admissionCount = 0;
+
     public static void main(String[] args) throws IOException {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder out = new StringBuilder();
@@ -48,9 +54,16 @@ public class Main {
         }
     }
 
-    // TODO (Cavit): OK or DUP
+    // ADMIT id p (Cavit): OK or DUP. O(log n).
     private static String admit(int id, int priority) {
-        return "";
+        if (patients.contains(id)) {
+            return "DUP"; // admitted before, even if already treated
+        }
+        admissionCount++;
+        Patient patient = new Patient(id, priority, admissionCount);
+        patients.put(id, patient); // for STATUS and RAISE
+        waiting.insert(patient);   // for NEXT and REPORT
+        return "OK";
     }
 
     // TODO (Cavit): TREATED id or EMPTY
