@@ -105,9 +105,21 @@ public class Main {
         return "OK";
     }
 
-    // TODO (Rozerin): treated ids in order, or NONE
+    // LOG (Rozerin): treated ids in treatment order, or NONE. O(k), k = treated patients.
+    // Only reads the linked list; it does not change it.
     private static String log() {
-        return "";
+        TreatmentLog.Node node = treatmentLog.head;
+        if (node == null) {
+            return "NONE"; // nobody has been treated yet
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(node.patient.id);
+        node = node.next;
+        while (node != null) {
+            sb.append(' ').append(node.patient.id); // one space between ids, none at the end
+            node = node.next;
+        }
+        return sb.toString();
     }
 
     // TODO (Cavit): id:priority pairs in treatment order, or NONE
