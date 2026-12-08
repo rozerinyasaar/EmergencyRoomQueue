@@ -17,6 +17,10 @@ public class Main {
     // Treated patients in treatment order. NEXT adds here, LOG reads it.
     static TreatmentLog treatmentLog = new TreatmentLog();
 
+    // Last REPORT line, reused while the waiting list stays the same.
+    // null = the list changed, so REPORT must sort again.
+    static String lastReport = null;
+
     public static void main(String[] args) throws IOException {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder out = new StringBuilder();
@@ -66,6 +70,7 @@ public class Main {
         Patient patient = new Patient(id, priority, admissionCount);
         patients.put(id, patient); // for STATUS and RAISE
         waiting.insert(patient);   // for NEXT and REPORT
+        lastReport = null;         // the waiting list changed
         return "OK";
     }
 
@@ -77,6 +82,7 @@ public class Main {
         }
         patient.treated = true;      // STATUS now answers TREATED
         treatmentLog.add(patient);   // for LOG
+        lastReport = null;           // the waiting list changed
         return "TREATED " + patient.id;
     }
 
@@ -102,6 +108,7 @@ public class Main {
         // A higher priority can only move the patient closer to the root,
         // so moving up from its current heap position is enough.
         waiting.moveUp(p.heapIndex);                // O(log n)
+        lastReport = null;                          // the waiting list changed
         return "OK";
     }
 
@@ -122,10 +129,14 @@ public class Main {
         return sb.toString();
     }
 
-    // REPORT (Cavit): id:priority pairs in treatment order, or NONE. O(n log n).
+    // REPORT (Cavit): id:priority pairs in treatment order, or NONE.
+    // O(n log n) after a change; the saved line is reused if nothing changed.
     private static String report() {
         if (waiting.size() == 0) {
             return "NONE";
+        }
+        if (lastReport != null) {
+            return lastReport;
         }
         Patient[] list = waiting.copy(); // the heap itself must not change
         MergeSort.sort(list);
@@ -137,6 +148,7 @@ public class Main {
             }
             line.append(list[i].id).append(':').append(list[i].priority);
         }
-        return line.toString();
+        lastReport = line.toString();
+        return lastReport;
     }
 }
