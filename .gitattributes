@@ -1,0 +1,3 @@
+# Test files keep LF line endings so that plain diff works on every computer.
+tests/*.in text eol=lf
+tests/*.out text eol=lf
