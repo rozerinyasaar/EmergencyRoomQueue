@@ -14,6 +14,9 @@ public class Main {
     // Number of successful ADMIT commands so far. DUP does not increase it.
     static int admissionCount = 0;
 
+    // Treated patients in treatment order. NEXT adds here, LOG reads it.
+    static TreatmentLog treatmentLog = new TreatmentLog();
+
     public static void main(String[] args) throws IOException {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder out = new StringBuilder();
@@ -66,9 +69,15 @@ public class Main {
         return "OK";
     }
 
-    // TODO (Cavit): TREATED id or EMPTY
+    // NEXT (Cavit): TREATED id or EMPTY. O(log n).
     private static String next() {
-        return "";
+        Patient patient = waiting.removeFirst();
+        if (patient == null) {
+            return "EMPTY"; // nobody is waiting
+        }
+        patient.treated = true;      // STATUS now answers TREATED
+        treatmentLog.add(patient);   // for LOG
+        return "TREATED " + patient.id;
     }
 
     // STATUS id (Rozerin): WAITING, TREATED or NOTFOUND. Average O(1).
