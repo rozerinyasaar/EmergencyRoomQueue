@@ -89,9 +89,20 @@ public class Main {
         return p.treated ? "TREATED" : "WAITING";
     }
 
-    // TODO (Rozerin): OK, NOTWAITING or NOCHANGE
+    // RAISE id p (Rozerin): OK, NOTWAITING or NOCHANGE. O(log n).
     private static String raise(int id, int priority) {
-        return "";
+        Patient p = patients.get(id);               // average O(1)
+        if (p == null || p.treated) {
+            return "NOTWAITING";                    // unknown or already treated
+        }
+        if (priority <= p.priority) {
+            return "NOCHANGE";                      // not higher than the current priority
+        }
+        p.priority = priority;                      // admission number stays the same
+        // A higher priority can only move the patient closer to the root,
+        // so moving up from its current heap position is enough.
+        waiting.moveUp(p.heapIndex);                // O(log n)
+        return "OK";
     }
 
     // TODO (Rozerin): treated ids in order, or NONE
