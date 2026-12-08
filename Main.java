@@ -1,0 +1,76 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        StringBuilder out = new StringBuilder();
+
+        int n = Integer.parseInt(in.readLine().trim());
+
+        for (int i = 0; i < n; i++) {
+            String[] parts = in.readLine().trim().split(" ");
+            out.append(execute(parts)).append('\n');
+
+            // Printing in large blocks is much faster than printing line by line.
+            if (out.length() > 65536) {
+                System.out.print(out);
+                out.setLength(0);
+            }
+        }
+
+        System.out.print(out);
+    }
+
+    // Runs one command and returns its single output line.
+    private static String execute(String[] parts) {
+        switch (parts[0]) {
+            case "ADMIT":
+                return admit(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
+            case "NEXT":
+                return next();
+            case "STATUS":
+                return status(Integer.parseInt(parts[1]));
+            case "RAISE":
+                return raise(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
+            case "LOG":
+                return log();
+            case "REPORT":
+                return report();
+            default:
+                return "";
+        }
+    }
+
+    // TODO (Cavit): OK or DUP
+    private static String admit(int id, int priority) {
+        return "";
+    }
+
+    // TODO (Cavit): TREATED id or EMPTY
+    private static String next() {
+        return "";
+    }
+
+    // TODO (Rozerin): WAITING, TREATED or NOTFOUND
+    private static String status(int id) {
+        return "";
+    }
+
+    // TODO (Rozerin): OK, NOTWAITING or NOCHANGE
+    private static String raise(int id, int priority) {
+        return "";
+    }
+
+    // TODO (Rozerin): treated ids in order, or NONE
+    private static String log() {
+        return "";
+    }
+
+    // TODO (Cavit): id:priority pairs in treatment order, or NONE
+    private static String report() {
+        return "";
+    }
+}
