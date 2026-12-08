@@ -4,6 +4,10 @@ import java.io.InputStreamReader;
 
 public class Main {
 
+    // Every patient ever admitted, by id (Rozerin). ADMIT puts new patients here;
+    // STATUS and RAISE look them up. Patients are never removed.
+    static HashTable patients = new HashTable();
+
     public static void main(String[] args) throws IOException {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder out = new StringBuilder();
@@ -54,9 +58,13 @@ public class Main {
         return "";
     }
 
-    // TODO (Rozerin): WAITING, TREATED or NOTFOUND
+    // STATUS id (Rozerin): WAITING, TREATED or NOTFOUND. Average O(1).
     private static String status(int id) {
-        return "";
+        Patient p = patients.get(id);
+        if (p == null) {
+            return "NOTFOUND"; // this id was never admitted
+        }
+        return p.treated ? "TREATED" : "WAITING";
     }
 
     // TODO (Rozerin): OK, NOTWAITING or NOCHANGE
