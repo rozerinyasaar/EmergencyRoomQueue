@@ -122,8 +122,21 @@ public class Main {
         return sb.toString();
     }
 
-    // TODO (Cavit): id:priority pairs in treatment order, or NONE
+    // REPORT (Cavit): id:priority pairs in treatment order, or NONE. O(n log n).
     private static String report() {
-        return "";
+        if (waiting.size() == 0) {
+            return "NONE";
+        }
+        Patient[] list = waiting.copy(); // the heap itself must not change
+        MergeSort.sort(list);
+
+        StringBuilder line = new StringBuilder();
+        for (int i = 0; i < list.length; i++) {
+            if (i > 0) {
+                line.append(' '); // one space between pairs, none at the end
+            }
+            line.append(list[i].id).append(':').append(list[i].priority);
+        }
+        return line.toString();
     }
 }
