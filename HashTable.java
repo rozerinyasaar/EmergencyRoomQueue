@@ -28,9 +28,13 @@ public class HashTable {
         size = 0;
     }
 
-    // Bucket index for an id. id >= 1, so the result is never negative.
+    // Bucket index for an id. The bits are mixed first: with a plain id % capacity,
+    // ids such as multiples of 65536 would all fall into the same bucket.
+    // capacity is always a power of two, so & (capacity - 1) gives 0 .. capacity - 1.
     private int indexFor(int key, int capacity) {
-        return key % capacity;
+        int h = key * 0x9E3779B1; // multiply by a large odd constant
+        h ^= h >>> 16;            // bring the high bits down to the low bits
+        return h & (capacity - 1);
     }
 
     // Returns the patient with this id, or null if it was never admitted.
